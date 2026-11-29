@@ -1,38 +1,76 @@
 {
   "schoolName": "Bluebird Primary School",
   "motto": "Rooted in kindness, reaching for the sky.",
-  "intro": "Bluebird Primary is a friendly UK primary school on Roblox. Join us as a student, a teacher or a member of staff for real lessons, clubs, trips and whole-school events — all in a kind, welcoming community.",
+  "heroDescription": "Bluebird Primary is a friendly UK primary school on Roblox. Join us as a student, a teacher or a member of staff for real lessons, clubs, trips and whole-school events — all in a kind, welcoming community.",
+  "navigation": [
+    {
+      "heading": "About us",
+      "items": [
+        { "label": "About Bluebird", "target": "page:about" },
+        { "label": "Our staff", "target": "page:staff" },
+        { "label": "Rules", "target": "page:rules" },
+        { "label": "Staying safe", "target": "page:safe" },
+        { "label": "Inclusion and SEND", "target": "page:send" },
+        { "label": "Policies", "target": "page:policies" }
+      ]
+    },
+    {
+      "heading": "Join us",
+      "items": [
+        { "label": "How to join", "target": "page:join" },
+        { "label": "Careers", "target": "modal:careers" }
+      ]
+    },
+    {
+      "heading": "Learning",
+      "items": [
+        { "label": "Our curriculum", "target": "page:curriculum" },
+        { "label": "This month's learning", "target": "page:november" },
+        { "label": "Classes", "target": "scroll:classes-section" }
+      ]
+    },
+    {
+      "heading": "News & events",
+      "items": [
+        { "label": "Latest news", "target": "scroll:news-section" },
+        { "label": "Events calendar", "target": "scroll:events-section" },
+        { "label": "Term dates", "target": "page:termdates" },
+        { "label": "Newsletters", "target": "page:newsletters" }
+      ]
+    },
+    {
+      "heading": "Parents",
+      "items": [
+        { "label": "Parents' area", "target": "page:parents" },
+        { "label": "Report an absence", "target": "modal:absence" },
+        { "label": "Uniform", "target": "page:uniform" },
+        { "label": "Lunch menus", "target": "page:lunches" },
+        { "label": "Clubs and trips", "target": "page:clubs" },
+        { "label": "FAQs", "target": "page:faqs" }
+      ]
+    },
+    {
+      "heading": "Contact",
+      "items": [
+        { "label": "Contact us", "target": "modal:contact" }
+      ]
+    }
+  ],
   "classes": [
-    { "code": "R", "year": "Reception", "bird": "Wrens", "ages": "ages 4–5", "peDay": "Tuesday", "topic": "Light, dark and winter animals; Phonics Phase 2 & celebrations." },
-    { "code": "1", "year": "Year 1", "bird": "Robins", "ages": "ages 5–6", "peDay": "Wednesday", "topic": "Lost and Found by Oliver Jeffers; addition & subtraction within 10; bodies & senses." },
-    { "code": "2", "year": "Year 2", "bird": "Finches", "ages": "ages 6–7", "peDay": "Thursday", "topic": "The Owl Who Was Afraid of the Dark; habitats; the Gunpowder Plot & Great Fire of London." },
-    { "code": "3", "year": "Year 3", "bird": "Kingfishers", "ages": "ages 7–8", "peDay": "Monday & Friday", "topic": "The Iron Man by Ted Hughes; multiplication & division; Light; Volcanoes & earthquakes." },
-    { "code": "4", "year": "Year 4", "bird": "Swallows", "ages": "ages 8–9", "peDay": "Tuesday & Thursday", "topic": "Roman Britain & Hadrian's Wall; Sound; Area; Italy in focus." },
-    { "code": "5", "year": "Year 5", "bird": "Owls", "ages": "ages 9–10", "peDay": "Wednesday & Friday", "topic": "Wonder by R. J. Palacio; Fractions; Forces; Anglo-Saxon Britain." },
-    { "code": "6", "year": "Year 6", "bird": "Kestrels", "ages": "ages 10–11", "peDay": "Monday & Thursday", "topic": "Letters from the Lighthouse; Electricity; Britain at war; Polar regions." }
+    { "code": "R", "year": "Reception", "bird": "Wrens", "ages": "ages 4–5", "peDays": "Tuesday", "learning": "EYFS framework — exploring light, dark, winter and celebrations through play and phonics." },
+    { "code": "1", "year": "Year 1", "bird": "Robins", "ages": "ages 5–6", "peDays": "Wednesday", "learning": "Daily phonics, number bonds, seasonal change and November topic work." },
+    { "code": "2", "year": "Year 2", "bird": "Finches", "ages": "ages 6–7", "peDays": "Thursday", "learning": "Reading fluency, multiplication & division, habitats and historical events." },
+    { "code": "3", "year": "Year 3", "bird": "Kingfishers", "ages": "ages 7–8", "peDays": "Monday & Friday", "learning": "Whole-class reading, fractions/times tables, light & forces, and French." },
+    { "code": "4", "year": "Year 4", "bird": "Swallows", "ages": "ages 8–9", "peDays": "Tuesday & Thursday", "learning": "Grammar & writing, decimals/area, electricity & sound, and French." },
+    { "code": "5", "year": "Year 5", "bird": "Owls", "ages": "ages 9–10", "peDays": "Wednesday & Friday", "learning": "Extended writing, fractions/percentages, Earth & space, and French." },
+    { "code": "6", "year": "Year 6", "bird": "Kestrels", "ages": "ages 10–11", "peDays": "Monday & Thursday", "learning": "Upper KS2 mastery, reasoning, citizenship, leadership and French." }
   ],
   "events": [
-    { "day": "4", "month": "Dec", "title": "Friends of Bluebird Christmas fair", "date": "Friday 4 December 2026", "time": "3:15pm to 4:30pm", "location": "School hall and playground" },
-    { "day": "8", "month": "Dec", "title": "Reception and Key Stage 1 nativity", "date": "Tuesday 8 December 2026", "time": "2:00pm to 3:00pm", "location": "School hall" },
-    { "day": "10", "month": "Dec", "title": "Key Stage 2 carol concert", "date": "Thursday 10 December 2026", "time": "2:00pm to 3:00pm", "location": "School hall" },
-    { "day": "16", "month": "Dec", "title": "Christmas lunch and jumper day", "date": "Wednesday 16 December 2026", "time": "All day", "location": "Whole school" },
-    { "day": "18", "month": "Dec", "title": "Last day of the autumn term", "date": "Friday 18 December 2026", "time": "Until 2:00pm", "location": "Whole school" }
-  ],
-  "values": [
-    { "name": "Kindness", "desc": "We look after each other and think about how others feel." },
-    { "name": "Curiosity", "desc": "We ask questions, explore and love to learn new things." },
-    { "name": "Courage", "desc": "We try new things, learn from mistakes and stand up for what is right." },
-    { "name": "Respect", "desc": "We value everyone, our school and our world." },
-    { "name": "Teamwork", "desc": "We work together, listen to each other and celebrate success." }
-  ],
-  "dailySchedule": [
-    "1. Registration",
-    "2. Lesson 1",
-    "3. Break",
-    "4. Lesson 2",
-    "5. Lunch",
-    "6. Lesson 3",
-    "7. Home time"
+    { "day": "4", "month": "Dec", "title": "Friends of Bluebird Christmas fair", "when": "Friday 4 December 2026 · 3:15pm to 4:30pm", "where": "School hall and playground" },
+    { "day": "8", "month": "Dec", "title": "Reception and Key Stage 1 nativity", "when": "Tuesday 8 December 2026 · 2:00pm to 3:00pm", "where": "School hall" },
+    { "day": "10", "month": "Dec", "title": "Key Stage 2 carol concert", "when": "Thursday 10 December 2026 · 2:00pm to 3:00pm", "where": "School hall" },
+    { "day": "16", "month": "Dec", "title": "Christmas lunch and jumper day", "when": "Wednesday 16 December 2026", "where": "Whole school" },
+    { "day": "18", "month": "Dec", "title": "Last day of the autumn term", "when": "Friday 18 December 2026 · Until 2:00pm", "where": "Whole school" }
   ],
   "news": [
     {
@@ -49,12 +87,46 @@
       "date": "17 October 2026",
       "title": "Staff applications now open",
       "summary": "We're recruiting senior leaders, a head of year, classroom teachers and SEND, pastoral and teaching assistants."
+    },
+    {
+      "date": "9 October 2026",
+      "title": "Celebrating Black History Month",
+      "summary": "Throughout October, every class is learning about the achievements and contributions of Black Britons, past and present."
     }
   ],
-  "lunches": [
-    { "week": "Week 1", "mon": "Cheese & tomato pizza with wedges", "tue": "Chicken curry / Veg korma with rice", "wed": "Roast chicken / Quorn roast with potatoes", "thu": "Beef / Vegetable lasagne", "fri": "Fish / Veggie fingers with chips" },
-    { "week": "Week 2", "mon": "Pasta / Lentil bolognese", "tue": "Sausages / Veggie sausages with mash", "wed": "Roast turkey / Cheese & onion pie", "thu": "Chicken / Bean fajitas", "fri": "Salmon fishcakes / Cheese omelette with chips" },
-    { "week": "Week 3", "mon": "Macaroni cheese", "tue": "Beef / Bean chilli with rice", "wed": "Roast pork / Vegetable roast", "thu": "Chicken / Vegetable pie with potatoes", "fri": "Battered fish / Quorn dippers with chips" }
+  "fiveIdeas": [
+    { "title": "Kindness", "text": "We look after each other and think about how others feel." },
+    { "title": "Curiosity", "text": "We ask questions, explore and love to learn new things." },
+    { "title": "Courage", "text": "We try new things, learn from mistakes and stand up for what is right." },
+    { "title": "Respect", "text": "We value everyone, our school and our world." },
+    { "title": "Teamwork", "text": "We work together, listen to each other and celebrate success." }
+  ],
+  "dayAtBluebird": [
+    "1 Registration",
+    "2 Lesson 1",
+    "3 Break",
+    "4 Lesson 2",
+    "5 Lunch",
+    "6 Lesson 3",
+    "7 Home time"
+  ],
+  "novemberLearning": [
+    "Bonfire Night safety",
+    "Remembrance",
+    "Anti-Bullying Week and Odd Socks Day"
+  ],
+  "faqs": [
+    { "q": "Is Bluebird a real school?", "a": "No. Bluebird Primary is a fictional school in a Roblox roleplay game. It's a game and a community — not a real school." },
+    { "q": "Does it cost anything?", "a": "No. Joining Bluebird is completely free." },
+    { "q": "How old do I need to be?", "a": "You must be 13 or older, because that's Discord's minimum age and our community runs on Discord." },
+    { "q": "How do I join?", "a": "Join our Discord server, read the rules, get your class role and come to a session — students don't need to apply." },
+    { "q": "When are sessions?", "a": "Sessions are announced on our Discord server. Turn on notifications for the announcements channel so you don't miss one." },
+    { "q": "Do I have to use voice chat?", "a": "No. You can take part fully using text chat." },
+    { "q": "How do I become a teacher or member of staff?", "a": "Look at our staff vacancies and apply online. You'll need to be active in the community and happy to follow our staff code of conduct." },
+    { "q": "What do I wear?", "a": "The school uniform — see uniform." },
+    { "q": "I can't make a session. What should I do?", "a": "Report your absence so your teacher knows." },
+    { "q": "Someone is breaking the rules or making me uncomfortable. What do I do?", "a": "Report them in the game, open a ticket on our Discord server, and tell a trusted adult." },
+    { "q": "Can I change year group or role?", "a": "Yes — open a ticket on our Discord server and we'll help." }
   ],
   "submissions": []
 }
