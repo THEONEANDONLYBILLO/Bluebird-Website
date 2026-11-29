@@ -11,31 +11,33 @@ app.use(express.static(__dirname));
 
 app.get('/api/data', (req, res) => {
   fs.readFile(DATA_FILE, 'utf8', (err, raw) => {
-    if (err) return res.status(500).json({ error: 'Failed to read school-data.json' });
+    if (err) return res.status(500).json({ error: 'Unable to read school-data.json' });
     res.json(JSON.parse(raw));
   });
 });
 
-app.post('/api/submit', (req, res) => {
-  const { type, robloxUser, discordUser, roleOrReason, details } = req.body;
-  if (!robloxUser) return res.status(400).json({ error: 'Roblox username is required.' });
+app.post('/api/submissions', (req, res) => {
+  const { category, robloxUsername, discordUsername, subject, message } = req.body;
+  if (!robloxUsername || !message) {
+    return res.status(400).json({ error: 'Roblox username and details are required.' });
+  }
 
   fs.readFile(DATA_FILE, 'utf8', (err, raw) => {
-    if (err) return res.status(500).json({ error: 'Read error' });
+    if (err) return res.status(500).json({ error: 'Failed to load data' });
     const data = JSON.parse(raw);
     data.submissions.push({
       id: Date.now(),
-      type,
-      robloxUser,
-      discordUser,
-      roleOrReason,
-      details,
-      createdAt: new Date().toISOString()
+      category,
+      robloxUsername,
+      discordUsername,
+      subject,
+      message,
+      submittedAt: new Date().toISOString()
     });
 
     fs.writeFile(DATA_FILE, JSON.stringify(data, null, 2), (wErr) => {
-      if (wErr) return res.status(500).json({ error: 'Write error' });
-      res.json({ success: true, message: `Your ${type} has been submitted to Bluebird Primary School!` });
+      if (wErr) return res.status(500).json({ error: 'Failed to save submission' });
+      res.json({ ok: true, message: `Submitted (${category}). Thank you!` });
     });
   });
 });
@@ -45,5 +47,5 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Bluebird Primary School running at http://localhost:${PORT}`);
+  console.log(`Bluebird Primary School server running at http://localhost:${PORT}`);
 });
