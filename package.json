@@ -1,7 +1,7 @@
 {
-  "name": "bluebird-primary-site",
+  "name": "bluebird-primary-roblox",
   "version": "1.0.0",
-  "description": "Simple school website clone",
+  "description": "Bluebird Primary School Website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
