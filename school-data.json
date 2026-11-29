@@ -1,0 +1,25 @@
+{
+  "schoolName": "Bluebird Primary School",
+  "tagline": "Nurturing Curiosity, Inspiring Excellence",
+  "contact": {
+    "address": "Bluebird Lane, England, UK",
+    "phone": "01234 567890",
+    "email": "office@bluebirdprimary.com"
+  },
+  "announcements": [
+    {
+      "date": "29 Nov 2026",
+      "title": "Winter Term Newsletter Available",
+      "summary": "Read all about our upcoming festive events, choir performances, and end-of-term dates."
+    },
+    {
+      "date": "22 Nov 2026",
+      "title": "Admissions Open for September Intake",
+      "summary": "Book a school tour with our Headteacher to see our classrooms in action."
+    }
+  ],
+  "termDates": [
+    { "term": "Autumn Term Ends", "date": "Friday 18th December 2026" },
+    { "term": "Spring Term Begins", "date": "Monday 4th January 2027" }
+  ]
+}
