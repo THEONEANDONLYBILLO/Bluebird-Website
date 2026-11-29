@@ -3,338 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bluebird Primary School — Rooted in kindness, reaching for the sky</title>
+  <title>Bluebird Primary School</title>
   <style>
     :root {
-      --blue-dark: #143d66;
-      --blue-main: #1d5fa3;
-      --blue-soft: #e8f2fc;
-      --sky: #38bdf8;
-      --gold: #f59e0b;
-      --bg: #f7f9fc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --navy: #0f2942;
+      --blue: #1b5e9e;
+      --blue-hover: #144778;
+      --tint: #eef5fc;
+      --ink: #18222f;
+      --muted: #556578;
+      --line: #dce5ef;
+      --white: #ffffff;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: var(--ink); line-height: 1.55; }
 
-    /* Header & Mega Menu */
-    header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-    .nav-bar { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: var(--blue-dark); cursor: pointer; text-decoration: none; }
-    .brand-icon { background: var(--blue-main); color: #fff; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; }
-    .nav-actions { display: flex; gap: 10px; align-items: center; }
-    .btn { padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none; transition: 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary { background: var(--blue-main); color: #fff; }
-    .btn-primary:hover { background: var(--blue-dark); }
-    .btn-secondary { background: var(--blue-soft); color: var(--blue-dark); }
-    .btn-secondary:hover { background: #d4e6f9; }
-    .btn-gold { background: var(--gold); color: #111; }
+    /* Header & Menu */
+    header { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .site-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .header-controls { display: flex; gap: 10px; }
+    .btn { border: 1px solid transparent; border-radius: 7px; padding: 9px 15px; font-size: 0.92rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-main { background: var(--blue); color: var(--white); }
+    .btn-main:hover { background: var(--blue-hover); }
+    .btn-ghost { background: var(--tint); color: var(--navy); border-color: var(--line); }
+    .btn-ghost:hover { background: #dfeefb; }
 
-    /* Expandable Site Menu Drawer */
-    .menu-drawer { display: none; background: #fff; border-top: 1px solid var(--border); padding: 28px 20px; box-shadow: 0 12px 24px rgba(0,0,0,0.08); }
-    .menu-drawer.open { display: block; }
-    .menu-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 22px; }
-    .menu-col h4 { color: var(--blue-main); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
-    .menu-col button { display: block; width: 100%; text-align: left; background: none; border: none; padding: 6px 0; color: var(--text); font-size: 0.95rem; cursor: pointer; }
-    .menu-col button:hover { color: var(--blue-main); font-weight: 600; }
+    .menu-panel { display: none; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 20px; }
+    .menu-panel.open { display: block; }
+    .menu-inner { max-width: 1180px; margin: 0 auto; }
+    .menu-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .menu-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 20px; }
+    .menu-cols h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--blue); margin-bottom: 8px; }
+    .menu-cols button { display: block; background: none; border: none; color: var(--ink); padding: 5px 0; font-size: 0.94rem; cursor: pointer; text-align: left; }
+    .menu-cols button:hover { color: var(--blue); text-decoration: underline; }
 
     /* Hero */
-    .hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 100%); color: #fff; padding: 70px 20px; text-align: center; }
-    .hero-inner { max-width: 820px; margin: 0 auto; }
-    .hero .eyebrow { display: inline-block; background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; }
-    .hero h1 { font-size: 2.7rem; line-height: 1.15; margin-bottom: 12px; }
-    .hero .motto { font-size: 1.3rem; font-style: italic; color: #bae6fd; margin-bottom: 18px; }
-    .hero p { font-size: 1.05rem; opacity: 0.95; margin-bottom: 26px; }
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .hero { background: var(--white); border-bottom: 1px solid var(--line); padding: 52px 20px; }
+    .hero-inner { max-width: 900px; margin: 0 auto; }
+    .hero h1 { font-size: 2.35rem; color: var(--navy); margin-bottom: 8px; }
+    .hero .motto { font-size: 1.2rem; color: var(--blue); font-weight: 600; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.03rem; max-width: 760px; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* Sections */
-    .section { max-width: 1150px; margin: 50px auto; padding: 0 20px; }
-    .section-header { margin-bottom: 24px; }
-    .section-header h2 { font-size: 1.8rem; color: var(--blue-dark); }
-    .section-header p { color: var(--muted); }
+    /* Main Sections */
+    .wrap { max-width: 1180px; margin: 40px auto; padding: 0 20px; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 1.55rem; color: var(--navy); }
+    .sec-head p { color: var(--muted); }
 
-    /* Classes Interactive Bar */
-    .class-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .class-tab { background: #fff; border: 2px solid var(--border); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; color: var(--blue-dark); transition: 0.15s; }
-    .class-tab.active, .class-tab:hover { border-color: var(--blue-main); background: var(--blue-soft); }
-    .class-detail-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    /* Class Selector */
+    .class-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .class-pill { background: var(--white); border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; font-weight: 700; color: var(--navy); cursor: pointer; font-size: 0.9rem; }
+    .class-pill.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+    .class-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 
-    /* Grid Cards */
-    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    /* Two-column Events & News */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .box { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .event-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .event-item:last-child { border-bottom: none; }
+    .ev-date { background: var(--tint); color: var(--navy); border-radius: 8px; min-width: 52px; padding: 6px; text-align: center; font-weight: 800; line-height: 1.15; }
+    .ev-date span { display: block; font-size: 0.72rem; color: var(--blue); text-transform: uppercase; }
+    .news-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .news-item:last-child { border-bottom: none; }
+    .news-date { font-size: 0.82rem; font-weight: 700; color: var(--blue); }
 
-    /* Events List */
-    .event-row { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
-    .event-row:last-child { border-bottom: none; }
-    .date-badge { background: var(--blue-soft); color: var(--blue-dark); border-radius: 10px; min-width: 56px; text-align: center; padding: 8px 6px; font-weight: 800; }
-    .date-badge span { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--blue-main); }
-    .cal-btn { margin-top: 6px; background: none; border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; color: var(--blue-main); font-weight: 600; }
-    .cal-btn:hover { background: var(--blue-soft); }
+    /* Five Ideas & Day Routine */
+    .five-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+    .idea-card { background: var(--white); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .idea-card h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 5px; }
+    .idea-card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Values & Day Timeline */
-    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-    .value-box { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--blue-main); border-radius: 12px; padding: 18px; }
-    .value-box h3 { color: var(--blue-dark); margin-bottom: 6px; }
-
-    .timeline { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .step-pill { background: var(--blue-soft); color: var(--blue-dark); padding: 10px 16px; border-radius: 99px; font-weight: 700; font-size: 0.92rem; }
+    .routine-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .routine-step { background: var(--tint); color: var(--navy); padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; }
 
     /* Subpage View */
-    #subpage-view { display: none; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
-    th { background: var(--blue-soft); color: var(--blue-dark); }
+    #subview { display: none; }
+    .faq-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .faq-item:last-child { border-bottom: none; }
 
     /* Modal */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
-    .modal-bg.open { display: flex; }
-    .modal-box { background: #fff; max-width: 480px; width: 100%; border-radius: 14px; padding: 26px; position: relative; }
-    .close-x { position: absolute; top: 14px; right: 16px; border: none; background: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 41, 66, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { background: var(--white); border-radius: 12px; max-width: 460px; width: 100%; padding: 24px; position: relative; }
+    .modal-x { position: absolute; top: 12px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+    .inp-group { margin-bottom: 12px; }
+    .inp-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .inp-group input, .inp-group textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 0.95rem; }
 
-    footer { background: var(--blue-dark); color: #cbd5e1; padding: 40px 20px; margin-top: 60px; }
-    .footer-inner { max-width: 1150px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } .hero h1 { font-size: 2rem; } }
+    footer { background: var(--navy); color: #d6e2ee; padding: 34px 20px; margin-top: 56px; font-size: 0.92rem; }
+    .foot-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .foot-links button { background: none; border: none; color: #ffffff; cursor: pointer; font-size: 0.92rem; text-decoration: underline; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } .hero h1 { font-size: 1.85rem; } }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="nav-bar">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-icon">🐦</div>
-        <span>Bluebird Primary School</span>
-      </div>
-      <div class="nav-actions">
-        <button class="btn btn-primary" onclick="openSubpage('join')">How to join</button>
-        <button class="btn btn-secondary" id="menu-toggle-btn" onclick="toggleMenu()">Menu ▾</button>
+    <div class="header-inner">
+      <div class="site-title" onclick="showHome()">🐦 <span id="hdr-title">Bluebird Primary School</span></div>
+      <div class="header-controls">
+        <button class="btn btn-main" onclick="openPage('join')">How to join</button>
+        <button class="btn btn-ghost" onclick="toggleMenu()">Menu</button>
       </div>
     </div>
 
-    <div class="menu-drawer" id="menu-drawer">
-      <div class="menu-grid">
-        <div class="menu-col">
-          <h4>About us</h4>
-          <button onclick="openSubpage('about')">About Bluebird</button>
-          <button onclick="openSubpage('values')">Values &amp; Daily Routine</button>
-          <button onclick="openSubpage('policies')">Rules, Staying Safe &amp; SEND</button>
+    <div class="menu-panel" id="menu-panel">
+      <div class="menu-inner">
+        <div class="menu-top-bar">
+          <strong>Bluebird Primary School — Site Navigation</strong>
+          <button class="btn btn-ghost" onclick="toggleMenu()">Close the menu</button>
         </div>
-        <div class="menu-col">
-          <h4>Join us</h4>
-          <button onclick="openSubpage('join')">How to join</button>
-          <button onclick="openFormModal('Staff Application')">Careers (Apply online)</button>
-        </div>
-        <div class="menu-col">
-          <h4>Learning</h4>
-          <button onclick="openSubpage('curriculum')">Our curriculum</button>
-          <button onclick="goHome('classes-sec')">Classes (Reception–Year 6)</button>
-        </div>
-        <div class="menu-col">
-          <h4>News &amp; events</h4>
-          <button onclick="goHome('news-sec')">Latest news</button>
-          <button onclick="goHome('events-sec')">Events calendar &amp; Term dates</button>
-        </div>
-        <div class="menu-col">
-          <h4>Parents</h4>
-          <button onclick="openFormModal('Absence Report')">Report an absence</button>
-          <button onclick="openSubpage('uniform')">Uniform</button>
-          <button onclick="openSubpage('lunches')">Lunch menus</button>
-          <button onclick="openFormModal('Contact / FAQ Inquiry')">Contact &amp; FAQs</button>
-        </div>
+        <div class="menu-cols" id="menu-cols"></div>
       </div>
     </div>
   </header>
 
-  <!-- HOME VIEW -->
-  <div id="home-view">
+  <div id="homeview">
     <section class="hero">
       <div class="hero-inner">
-        <span class="eyebrow">UK Primary School on Roblox</span>
         <h1>Welcome to Bluebird Primary School</h1>
-        <div class="motto" id="hero-motto">Rooted in kindness, reaching for the sky.</div>
-        <p id="hero-intro"></p>
-        <div class="hero-btns">
-          <button class="btn btn-gold" onclick="openSubpage('join')">How to join</button>
-          <button class="btn btn-secondary" onclick="openFormModal('Staff Application')">Work at Bluebird</button>
-          <button class="btn btn-secondary" onclick="openFormModal('Absence Report')">Report an absence</button>
+        <div class="motto" id="hero-motto"></div>
+        <p id="hero-desc"></p>
+        <div class="hero-actions">
+          <button class="btn btn-main" onclick="openPage('join')">How to join</button>
+          <button class="btn btn-ghost" onclick="openModal('Staff Application', 'Role applying for')">Careers</button>
+          <button class="btn btn-ghost" onclick="openModal('Report an Absence', 'Class & date absent')">Report an absence</button>
+          <button class="btn btn-ghost" onclick="openPage('faqs')">FAQs</button>
         </div>
       </div>
     </section>
 
-    <!-- Our Classes -->
-    <section class="section" id="classes-sec">
-      <div class="section-header">
+    <section class="wrap" id="classes-section">
+      <div class="sec-head">
         <h2>Our classes</h2>
         <p>Seven classes from Reception to Year 6, each named after a British bird.</p>
       </div>
-      <div class="class-tabs" id="class-tabs"></div>
-      <div class="class-detail-card" id="class-detail"></div>
+      <div class="class-pills" id="class-pills"></div>
+      <div class="class-card" id="class-card"></div>
     </section>
 
-    <!-- Events & Latest News -->
-    <section class="section grid-2">
-      <div class="card" id="events-sec">
-        <h2 style="color:var(--blue-dark); margin-bottom:10px;">Coming up at Bluebird</h2>
+    <section class="wrap two-col">
+      <div class="box" id="events-section">
+        <h2 style="color:var(--navy); margin-bottom:8px;">Coming up at Bluebird</h2>
         <div id="events-list"></div>
       </div>
 
-      <div class="card" id="news-sec">
-        <h2 style="color:var(--blue-dark); margin-bottom:10px;">Latest news</h2>
+      <div class="box" id="news-section">
+        <h2 style="color:var(--navy); margin-bottom:8px;">Latest news</h2>
         <div id="news-list"></div>
       </div>
     </section>
 
-    <!-- Five Simple Ideas (Values) -->
-    <section class="section">
-      <div class="section-header">
+    <section class="wrap">
+      <div class="sec-head">
         <h2>Five simple ideas guide everything we do at Bluebird</h2>
       </div>
-      <div class="values-grid" id="values-grid"></div>
+      <div class="five-grid" id="five-grid"></div>
     </section>
 
-    <!-- A Day at Bluebird -->
-    <section class="section">
-      <div class="card">
-        <h2 style="color:var(--blue-dark);">A day at Bluebird</h2>
-        <div class="timeline" id="day-timeline"></div>
+    <section class="wrap">
+      <div class="box">
+        <h2 style="color:var(--navy);">A day at Bluebird</h2>
+        <div class="routine-row" id="routine-row"></div>
       </div>
     </section>
   </div>
 
-  <!-- SUBPAGE VIEW -->
-  <div id="subpage-view" class="section">
-    <button class="btn btn-secondary" style="margin-bottom:18px;" onclick="goHome()">← Back to home page</button>
-    <div class="card" id="subpage-content"></div>
+  <div id="subview" class="wrap">
+    <button class="btn btn-ghost" style="margin-bottom:16px;" onclick="showHome()">← Back to home</button>
+    <div class="box" id="subview-body"></div>
   </div>
 
   <footer>
-    <div class="footer-inner">
+    <div class="foot-inner">
       <div>
-        <strong style="color:#fff; font-size:1.1rem;">Bluebird Primary School</strong>
-        <p style="margin-top:6px;">Rooted in kindness, reaching for the sky.</p>
+        <strong style="color:#fff;">Bluebird Primary School</strong>
+        <p style="margin-top:4px;">Rooted in kindness, reaching for the sky. A friendly UK primary school on Roblox, for students, teachers and staff.</p>
       </div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-        <button class="btn btn-secondary" onclick="openSubpage('join')">How to join</button>
-        <button class="btn btn-secondary" onclick="openFormModal('Staff Application')">Careers</button>
-        <button class="btn btn-secondary" onclick="openSubpage('lunches')">Lunch menus</button>
-        <button class="btn btn-secondary" onclick="openFormModal('Contact / FAQ Inquiry')">Contact us</button>
+      <div class="foot-links">
+        <button onclick="openPage('about')">About Bluebird</button>
+        <button onclick="openPage('join')">How to join</button>
+        <button onclick="openModal('Staff Application', 'Role applying for')">Careers</button>
+        <button onclick="openPage('curriculum')">Our curriculum</button>
+        <button onclick="openPage('faqs')">FAQs</button>
+        <button onclick="openModal('Contact us', 'Topic')">Contact us</button>
       </div>
     </div>
   </footer>
 
-  <!-- Interactive Form Modal -->
-  <div class="modal-bg" id="form-modal">
-    <div class="modal-box">
-      <button class="close-x" onclick="closeModal()">&times;</button>
-      <h2 id="modal-title" style="color:var(--blue-dark); margin-bottom:12px;">Form</h2>
-      <form onsubmit="handleFormSubmit(event)">
-        <div class="field">
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-x" onclick="closeModal()">&times;</button>
+      <h2 id="modal-heading" style="color:var(--navy); margin-bottom:12px;"></h2>
+      <form onsubmit="submitForm(event)">
+        <div class="inp-group">
           <label>Roblox Username *</label>
-          <input type="text" id="f-roblox" required placeholder="e.g. BluebirdStudent26" />
+          <input type="text" id="m-roblox" required placeholder="Your Roblox username" />
         </div>
-        <div class="field">
+        <div class="inp-group">
           <label>Discord Username</label>
-          <input type="text" id="f-discord" placeholder="e.g. username#0000" />
+          <input type="text" id="m-discord" placeholder="Your Discord handle" />
         </div>
-        <div class="field">
-          <label id="f-role-label">Role / Reason</label>
-          <input type="text" id="f-role" required placeholder="e.g. Teaching Assistant / Absent for Friday session" />
+        <div class="inp-group">
+          <label id="m-subj-label">Subject *</label>
+          <input type="text" id="m-subj" required />
         </div>
-        <div class="field">
-          <label>Additional Details</label>
-          <textarea id="f-details" rows="3" placeholder="Tell us more..."></textarea>
+        <div class="inp-group">
+          <label>Details *</label>
+          <textarea id="m-msg" rows="3" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit</button>
+        <button type="submit" class="btn btn-main" style="width:100%;">Submit</button>
       </form>
-      <p id="modal-msg" style="margin-top:10px; color:green; font-weight:700;"></p>
+      <p id="m-feedback" style="margin-top:10px; font-weight:700; color:#15803d;"></p>
     </div>
   </div>
 
   <script>
-    let DATA = null;
-    let currentModalType = '';
+    let SITE = null;
+    let activeFormCategory = '';
 
     fetch('/api/data')
-      .then(r => r.json())
-      .then(d => {
-        DATA = d;
-        document.getElementById('hero-motto').textContent = d.motto;
-        document.getElementById('hero-intro').textContent = d.intro;
+      .then(res => res.json())
+      .then(data => {
+        SITE = data;
+        document.getElementById('hero-motto').textContent = data.motto;
+        document.getElementById('hero-desc').textContent = data.heroDescription;
 
-        // Render Class Tabs (Reception to Year 6)
-        const tabsEl = document.getElementById('class-tabs');
-        tabsEl.innerHTML = d.classes.map((c, i) => `
-          <button class="class-tab ${i === 1 ? 'active' : ''}" onclick="selectClass(${i}, this)">
-            ${c.code} · ${c.year} (${c.bird})
+        // Render 6-column Navigation Panel
+        document.getElementById('menu-cols').innerHTML = data.navigation.map(col => `
+          <div>
+            <h3>${col.heading}</h3>
+            ${col.items.map(it => `<button onclick="handleNavTarget('${it.target}', '${it.label}')">${it.label}</button>`).join('')}
+          </div>
+        `).join('');
+
+        // Render Class Switcher
+        document.getElementById('class-pills').innerHTML = data.classes.map((cl, i) => `
+          <button class="class-pill ${i === 1 ? 'active' : ''}" onclick="pickClass(${i}, this)">
+            ${cl.code} · ${cl.year} (${cl.bird})
           </button>
         `).join('');
-        selectClass(1);
+        pickClass(1);
 
         // Render Events
-        document.getElementById('events-list').innerHTML = d.events.map((ev, i) => `
-          <div class="event-row">
-            <div class="date-badge">${ev.day}<span>${ev.month}</span></div>
+        document.getElementById('events-list').innerHTML = data.events.map((ev, idx) => `
+          <div class="event-item">
+            <div class="ev-date">${ev.day}<span>${ev.month}</span></div>
             <div>
               <strong>${ev.title}</strong>
-              <div style="font-size:0.9rem; color:var(--muted);">${ev.date} · ${ev.time} · ${ev.location}</div>
-              <button class="cal-btn" onclick="downloadICS(${i})">+ Add to calendar</button>
+              <div style="font-size:0.88rem; color:var(--muted);">${ev.when} · ${ev.where}</div>
+              <button class="btn btn-ghost" style="margin-top:6px; padding:4px 10px; font-size:0.8rem;" onclick="addCalendar(${idx})">Add to calendar</button>
             </div>
           </div>
         `).join('');
 
         // Render News
-        document.getElementById('news-list').innerHTML = d.news.map(n => `
-          <div style="padding:14px 0; border-bottom:1px solid var(--border);">
-            <div style="font-size:0.82rem; color:var(--blue-main); font-weight:700;">${n.date}</div>
-            <h3 style="font-size:1.05rem; margin:4px 0;">${n.title}</h3>
-            <p style="font-size:0.93rem; color:var(--muted);">${n.summary}</p>
+        document.getElementById('news-list').innerHTML = data.news.map(n => `
+          <div class="news-item">
+            <div class="news-date">${n.date}</div>
+            <h3 style="font-size:1.02rem; color:var(--navy); margin:3px 0;">${n.title}</h3>
+            <p style="font-size:0.92rem; color:var(--muted);">${n.summary}</p>
           </div>
         `).join('');
 
-        // Render Values
-        document.getElementById('values-grid').innerHTML = d.values.map(v => `
-          <div class="value-box">
-            <h3>${v.name}</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">${v.desc}</p>
+        // Render Five Simple Ideas
+        document.getElementById('five-grid').innerHTML = data.fiveIdeas.map(v => `
+          <div class="idea-card">
+            <h3>${v.title}</h3>
+            <p>${v.text}</p>
           </div>
         `).join('');
 
-        // Render Day Timeline
-        document.getElementById('day-timeline').innerHTML = d.dailySchedule.map(s => `
-          <div class="step-pill">${s}</div>
+        // Render A Day at Bluebird
+        document.getElementById('routine-row').innerHTML = data.dayAtBluebird.map(step => `
+          <div class="routine-step">${step}</div>
         `).join('');
       });
 
     function toggleMenu() {
-      document.getElementById('menu-drawer').classList.toggle('open');
+      document.getElementById('menu-panel').classList.toggle('open');
     }
 
-    function selectClass(idx, btn) {
+    function handleNavTarget(target, label) {
+      document.getElementById('menu-panel').classList.remove('open');
+      if (target.startsWith('page:')) {
+        openPage(target.replace('page:', ''));
+      } else if (target.startsWith('scroll:')) {
+        showHome(target.replace('scroll:', ''));
+      } else if (target.startsWith('modal:')) {
+        openModal(label, 'Topic / Role');
+      }
+    }
+
+    function pickClass(index, btn) {
       if (btn) {
-        document.querySelectorAll('.class-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.class-pill').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
       }
-      const c = DATA.classes[idx];
-      document.getElementById('class-detail').innerHTML = `
+      const cl = SITE.classes[index];
+      document.getElementById('class-card').innerHTML = `
         <div>
-          <span style="background:var(--blue-soft); color:var(--blue-main); padding:4px 10px; border-radius:6px; font-weight:700; font-size:0.85rem;">${c.year} · ${c.ages}</span>
-          <h3 style="font-size:1.4rem; color:var(--blue-dark); margin:8px 0 4px;">${c.bird} Class</h3>
-          <p><strong>What we're learning:</strong> ${c.topic}</p>
-          <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;"><strong>PE Days:</strong> ${c.peDay}</p>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--blue);">${cl.year} (${cl.ages}) · PE: ${cl.peDays}</div>
+          <h3 style="font-size:1.35rem; color:var(--navy); margin:4px 0;">${cl.bird}</h3>
+          <p style="color:var(--muted);">${cl.learning}</p>
         </div>
-        <button class="btn btn-primary" onclick="openSubpage('curriculum')">View full curriculum</button>
+        <button class="btn btn-ghost" onclick="openPage('curriculum')">Our curriculum</button>
       `;
     }
 
-    function goHome(scrollId) {
-      document.getElementById('menu-drawer').classList.remove('open');
-      document.getElementById('subpage-view').style.display = 'none';
-      document.getElementById('home-view').style.display = 'block';
+    function showHome(scrollId) {
+      document.getElementById('menu-panel').classList.remove('open');
+      document.getElementById('subview').style.display = 'none';
+      document.getElementById('homeview').style.display = 'block';
       if (scrollId) {
         document.getElementById(scrollId).scrollIntoView({ behavior: 'smooth' });
       } else {
@@ -342,94 +325,67 @@
       }
     }
 
-    function openSubpage(page) {
-      document.getElementById('menu-drawer').classList.remove('open');
-      document.getElementById('home-view').style.display = 'none';
-      const sub = document.getElementById('subpage-view');
-      const box = document.getElementById('subpage-content');
+    function openPage(key) {
+      document.getElementById('menu-panel').classList.remove('open');
+      document.getElementById('homeview').style.display = 'none';
+      const sub = document.getElementById('subview');
+      const body = document.getElementById('subview-body');
       sub.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      if (page === 'join') {
-        box.innerHTML = `
-          <h2>How to join Bluebird Primary School</h2>
-          <p style="margin:12px 0;">Students can join our Roblox sessions with no application needed! Simply join our Roblox group and Discord server to get notified when school gates open for Registration.</p>
-          <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="openFormModal('Student Enrollment')">Register as a Student</button>
-            <button class="btn btn-secondary" onclick="openFormModal('Staff Application')">Apply for a Staff Role</button>
-          </div>`;
-      } else if (page === 'lunches') {
-        box.innerHTML = `
-          <h2>School lunches (Three-week rotation)</h2>
-          <p>Puddings include fruit crumble with custard, yoghurt, flapjack and fresh fruit.</p>
-          <table>
-            <tr><th>Rotation</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
-            ${DATA.lunches.map(l => `<tr><td><strong>${l.week}</strong></td><td>${l.mon}</td><td>${l.tue}</td><td>${l.wed}</td><td>${l.thu}</td><td>${l.fri}</td></tr>`).join('')}
-          </table>`;
-      } else if (page === 'uniform') {
-        box.innerHTML = `
-          <h2>Uniform — What your avatar should wear</h2>
-          <ul style="margin:14px 0 0 20px;">
-            <li><strong>Top:</strong> Bluebird Primary royal blue jumper or cardigan with white polo shirt (available in our Roblox group store).</li>
-            <li><strong>Bottoms:</strong> Charcoal grey or black trousers, shorts, or skirt.</li>
-            <li><strong>Footwear:</strong> Plain black school shoes.</li>
-            <li><strong>PE Kit:</strong> White t-shirt, navy shorts, and trainers on your class PE days.</li>
-          </ul>`;
-      } else if (page === 'curriculum') {
-        box.innerHTML = `
-          <h2>Our curriculum (November 2026)</h2>
-          <p style="margin:10px 0;">Built on the National Curriculum for England (Years 1–6) and the EYFS framework (Reception), covering English, Maths (mastery), Science, History, Geography, Art & Design, DT, Computing, PE, Music, RE, PSHE/RSHE, and French (KS2).</p>
-          <p><strong>November 2026 highlights:</strong> Bonfire Night safety, Remembrance, and Anti-Bullying Week & Odd Socks Day.</p>`;
-      } else if (page === 'policies') {
-        box.innerHTML = `
-          <h2>Rules, Staying Safe &amp; Inclusion (SEND)</h2>
-          <p style="margin:10px 0;">Every student at Bluebird has the right to feel safe, valued, and respected. Our trained pastoral, SEND, and moderation teams support all learners during every school session.</p>`;
+      if (key === 'faqs') {
+        body.innerHTML = `<h2 style="color:var(--navy); margin-bottom:10px;">Frequently asked questions</h2>` +
+          SITE.faqs.map(f => `<div class="faq-item"><strong>${f.q}</strong><p style="color:var(--muted); margin-top:4px;">${f.a}</p></div>`).join('');
+      } else if (key === 'november') {
+        body.innerHTML = `<h2 style="color:var(--navy); margin-bottom:10px;">What we're learning in November 2026</h2><p style="color:var(--muted); margin-bottom:12px;">Week-by-week plans for every year group, from Reception to Year 6, including:</p><ul style="margin-left:20px;">` +
+          SITE.novemberLearning.map(item => `<li style="margin-bottom:6px;">${item}</li>`).join('') + `</ul>`;
+      } else if (key === 'join') {
+        body.innerHTML = `<h2 style="color:var(--navy); margin-bottom:10px;">How to join</h2><p style="margin-bottom:14px;">${SITE.heroDescription}</p><p style="color:var(--muted); margin-bottom:18px;">Students can join through our Discord server and Roblox group without an application, while staff roles can be applied for online.</p><button class="btn btn-main" onclick="openModal('Staff Application', 'Role applying for')">Apply for a staff role</button>`;
+      } else if (key === 'curriculum') {
+        body.innerHTML = `<h2 style="color:var(--navy); margin-bottom:10px;">Our curriculum</h2><p style="color:var(--muted);">Built on the National Curriculum for England (Years 1 to 6) and the EYFS framework (Reception), with week-by-week November 2026 plans covering English, Maths, Science, History, Geography, Art & Design, DT, Computing, PE, Music, RE, PSHE/RSHE, and French (KS2).</p>`;
       } else {
-        box.innerHTML = `
-          <h2>About Bluebird Primary School</h2>
-          <p style="margin:10px 0;">${DATA.intro}</p>
-          <p><strong>Our Motto:</strong> ${DATA.motto}</p>`;
+        body.innerHTML = `<h2 style="color:var(--navy); margin-bottom:10px;">Bluebird Primary School</h2><p style="color:var(--muted);">${SITE.heroDescription}</p><p style="margin-top:10px; font-weight:700; color:var(--blue);">${SITE.motto}</p>`;
       }
     }
 
-    function downloadICS(idx) {
-      const ev = DATA.events[idx];
-      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${ev.title} - Bluebird Primary\nLOCATION:${ev.location}\nDESCRIPTION:${ev.date} (${ev.time})\nEND:VEVENT\nEND:VCALENDAR`;
-      const blob = new Blob([ics], { type: 'text/calendar' });
+    function addCalendar(idx) {
+      const ev = SITE.events[idx];
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${ev.title}\nDESCRIPTION:${ev.when} - ${ev.where}\nEND:VEVENT\nEND:VCALENDAR`;
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `${ev.title.replace(/\s+/g, '_')}.ics`;
+      a.href = url;
+      a.download = `${ev.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
       a.click();
     }
 
-    function openFormModal(type) {
-      document.getElementById('menu-drawer').classList.remove('open');
-      currentModalType = type;
-      document.getElementById('modal-title').textContent = type;
-      document.getElementById('modal-msg').textContent = '';
-      document.getElementById('form-modal').classList.add('open');
+    function openModal(category, subjectLabel) {
+      activeFormCategory = category;
+      document.getElementById('modal-heading').textContent = category;
+      document.getElementById('m-subj-label').textContent = `${subjectLabel} *`;
+      document.getElementById('m-feedback').textContent = '';
+      document.getElementById('modal-overlay').classList.add('open');
     }
 
     function closeModal() {
-      document.getElementById('form-modal').classList.remove('open');
+      document.getElementById('modal-overlay').classList.remove('open');
     }
 
-    async function handleFormSubmit(e) {
+    async function submitForm(e) {
       e.preventDefault();
-      const res = await fetch('/api/submit', {
+      const res = await fetch('/api/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: currentModalType,
-          robloxUser: document.getElementById('f-roblox').value,
-          discordUser: document.getElementById('f-discord').value,
-          roleOrReason: document.getElementById('f-role').value,
-          details: document.getElementById('f-details').value
+          category: activeFormCategory,
+          robloxUsername: document.getElementById('m-roblox').value,
+          discordUsername: document.getElementById('m-discord').value,
+          subject: document.getElementById('m-subj').value,
+          message: document.getElementById('m-msg').value
         })
       });
       const out = await res.json();
-      if (out.success) {
-        document.getElementById('modal-msg').textContent = out.message;
+      if (out.ok) {
+        document.getElementById('m-feedback').textContent = out.message;
         e.target.reset();
       }
     }
